@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">UV indeksi ve bugünkü D vitamini</string>
+
+    <!-- Ana ekran -->
+    <string name="uv_index">UV İNDEKSİ</string>
+    <string name="burn_limit">YANMA SINIRI</string>
+    <string name="max_uv">MAKS UVI</string>
+    <string name="max_tomorrow">YARIN MAKS</string>
+    <string name="sunrise">GÜN DOĞUMU</string>
+    <string name="sunset">GÜN BATIMI</string>
+    <string name="tomorrow">YARIN</string>
+    <string name="clouds_percent">%%%1$d bulut</string>
+    <string name="winter_title">D vitamini kışı</string>
+    <string name="winter_body">%1$d° enlemde UV-B sınırlı. Takviye almayı düşünün.</string>
+    <string name="location_required">KONUM İZNİ GEREKLİ</string>
+    <string name="enable_location">Konumu aç</string>
+    <string name="potential">POTANSİYEL</string>
+    <string name="rate">HIZ</string>
+    <string name="session">OTURUM</string>
+    <string name="today">BUGÜN</string>
+    <string name="iu_per_min">IU/dk</string>
+    <string name="iu_total">IU toplam</string>
+    <string name="not_tracking">Takip yok</string>
+    <string name="begin">Başla</string>
+    <string name="end">Bitir</string>
+    <string name="no_uv">UV yok</string>
+    <string name="night">Gece</string>
+    <string name="log_past_exposure">Geçmiş maruziyet ekle</string>
+    <string name="label_clothing">KIYAFET</string>
+    <string name="label_sunscreen">GÜNEŞ KREMİ</string>
+    <string name="label_skin_type">CİLT TİPİ</string>
+    <string name="label_age">YAŞ</string>
+    <string name="label_clothing_title">Kıyafet</string>
+    <string name="label_sunscreen_title">Güneş kremi</string>
+    <string name="label_skin_type_title">Cilt tipi</string>
+    <string name="age_not_set">Belirtilmedi</string>
+    <string name="offline_cached">Çevrimdışı • %1$s alınan veri kullanılıyor</string>
+    <string name="offline_no_cache">Çevrimdışı • Önbellekte veri yok</string>
+    <string name="no_data_title">Veri yok</string>
+    <string name="no_data_location">UV verisi için konum izni gerekli</string>
+    <string name="no_data_internet">UV verisini almak için internete bağlanın</string>
+    <string name="open_settings">Ayarları aç</string>
+    <string name="retry">Tekrar dene</string>
+
+    <!-- Biçimlendirme -->
+    <string name="fmt_minutes">%1$d dk</string>
+    <string name="fmt_hours">%1$d sa</string>
+    <string name="fmt_hours_minutes">%1$d sa %2$d dk</string>
+    <string name="fmt_hours_short">%1$d sa</string>
+    <string name="fmt_hours_minutes_short">%1$dsa %2$ddk</string>
+    <string name="fmt_less_than_minute">&lt; 1 dk</string>
+    <string name="fmt_just_now">az önce</string>
+    <string name="fmt_minutes_ago">%1$d dk önce</string>
+    <string name="fmt_hours_ago">%1$d sa önce</string>
+    <string name="fmt_days_ago">%1$d gün önce</string>
+
+    <!-- Kıyafet -->
+    <string name="clothing_none">Çıplak!</string>
+    <string name="clothing_none_short">Çıplak!</string>
+    <string name="clothing_minimal">Minimal (mayo)</string>
+    <string name="clothing_minimal_short">Minimal</string>
+    <string name="clothing_light">Hafif (şort, tişört)</string>
+    <string name="clothing_light_short">Hafif</string>
+    <string name="clothing_moderate">Orta (pantolon, tişört)</string>
+    <string name="clothing_moderate_short">Orta</string>
+    <string name="clothing_heavy">Kapalı (pantolon, uzun kol)</string>
+    <string name="clothing_heavy_short">Kapalı</string>
+
+    <!-- Güneş kremi -->
+    <string name="sunscreen_none">Yok</string>
+    <string name="sunscreen_none_detail" formatted="false">UV\'nin %100\'ü geçer</string>
+    <string name="sunscreen_spf15_detail" formatted="false">UV ışınlarının ~%93\'ünü engeller</string>
+    <string name="sunscreen_spf30_detail" formatted="false">UV ışınlarının ~%97\'sini engeller</string>
+    <string name="sunscreen_spf50_detail" formatted="false">UV ışınlarının ~%98\'ini engeller</string>
+    <string name="sunscreen_spf100_detail" formatted="false">UV ışınlarının ~%99\'unu engeller</string>
+
+    <!-- Cilt tipleri -->
+    <string name="skin_type_n">Tip %1$d</string>
+    <string name="skin_1">Çok açık</string>
+    <string name="skin_1_detail">Her zaman yanar, hiç bronzlaşmaz</string>
+    <string name="skin_2">Açık</string>
+    <string name="skin_2_detail">Genelde yanar, az bronzlaşır</string>
+    <string name="skin_3">Buğday</string>
+    <string name="skin_3_detail">Bazen yanar, eşit bronzlaşır</string>
+    <string name="skin_4">Esmer</string>
+    <string name="skin_4_detail">Az yanar, iyi bronzlaşır</string>
+    <string name="skin_5">Koyu</string>
+    <string name="skin_5_detail">Nadiren yanar, çok bronzlaşır</string>
+    <string name="skin_6">Çok koyu</string>
+    <string name="skin_6_detail">Hiç yanmaz, yoğun pigmentli</string>
+
+    <!-- Sayfalar -->
+    <string name="done">Tamam</string>
+    <string name="ok">Tamam</string>
+    <string name="cancel">İptal</string>
+    <string name="save">Kaydet</string>
+    <string name="title_clothing">Kıyafet</string>
+    <string name="title_sunscreen">Güneş kremi</string>
+    <string name="title_skin_type">Fitzpatrick cilt tipi</string>
+    <string name="title_age">Yaş</string>
+    <string name="age_explanation" formatted="false">Ciltte D vitamini üretimi yaşla azalır (20 yaşından sonra yılda yaklaşık %1). Bu etkeni atlamak için boş bırakın.</string>
+    <string name="title_how_it_works">Nasıl çalışır</string>
+    <string name="title_session_complete">Oturum tamamlandı</string>
+    <string name="title_log_past">Geçmiş maruziyet ekle</string>
+    <string name="vitamin_d_synthesized">ÜRETİLEN D VİTAMİNİ</string>
+    <string name="session_duration">OTURUM SÜRESİ</string>
+    <string name="start_time">BAŞLANGIÇ</string>
+    <string name="end_time">BİTİŞ</string>
+    <string name="continue_tracking">Takibe devam et</string>
+    <string name="end_without_saving">Kaydetmeden bitir</string>
+    <string name="uv_during_exposure">MARUZİYET SIRASINDA UV</string>
+    <string name="uv_estimated_note">Bu süre için tahmin verisi yok; UV, güneşin yüksekliğinden tahmin edildi.</string>
+    <string name="vitamin_d_estimate">D VİTAMİNİ TAHMİNİ</string>
+    <string name="error_no_location">Konum alınamadı</string>
+    <string name="error_no_uv">Bu süre için UV verisi alınamadı</string>
+
+    <!-- Bilgi -->
+    <string name="info_about">Hakkında</string>
+    <string name="info_about_1">Sun Day, UV maruziyetinden D vitamini üretimini çok etkenli bir modelle tahmin eder.</string>
+    <string name="info_about_2">Hesaplama UV şiddetini, günün saatini, kıyafeti, güneş kremini, cilt tipini, yaşı ve son 7 gündeki maruziyetinizi hesaba katar.</string>
+    <string name="info_about_3" formatted="false">Temel hız: 21.000 IU/sa (minimal kıyafet, cildin ~%80\'i açık). Bunlar tahmindir, tıbbi tavsiye değildir.</string>
+    <string name="info_methodology">Ayrıntılı yöntemi okuyun (İngilizce)</string>
+    <string name="info_current_factors">Güncel etkenler</string>
+    <string name="factor_uv">UV etkeni</string>
+    <string name="factor_uv_detail">Doğrusal olmayan tepki eğrisi</string>
+    <string name="factor_quality">UV kalitesi</string>
+    <string name="factor_quality_detail">Günün saatine göre etkinlik</string>
+    <string name="factor_age">Yaş etkeni</string>
+    <string name="factor_age_detail">%1$d yaş</string>
+    <string name="factor_adaptation">Uyum</string>
+    <string name="factor_adaptation_detail">Son 7 güne göre</string>
+    <string name="hc_toggle">Health Connect\'e de kaydet</string>
+    <string name="hc_explanation">Varsayılan olarak kapalı. Sun Day geçmişini her zaman bu cihazda kendisi tutar.</string>
+    <string name="hc_unavailable">Bu cihazda Health Connect yok. Sun Day onsuz da tam çalışır.</string>
+    <string name="info_data_sources">Veri kaynakları</string>
+    <string name="source_location">Konum cihazın kendisinden (Google Play hizmetleri gerekmez)</string>
+    <string name="source_uv">UV indeksi ve gün doğumu/batımı Open-Meteo\'dan (CC BY 4.0)</string>
+    <string name="source_open_meteo_link">Hava durumu verisi: Open-Meteo.com</string>
+    <string name="source_moon">Ay evresi cihazda hesaplanır</string>
+    <string name="source_storage">Geçmişiniz ve ayarlarınız cihazdan hiç çıkmaz</string>
+    <string name="info_license">Özgür yazılım</string>
+    <string name="license_body">Sun Day for Android özgür yazılımdır ve GNU Genel Kamu Lisansı sürüm 3 veya sonrası ile yayımlanır. Kamu malı iOS uygulaması Sun Day\'in bir portudur.</string>
+    <string name="original_link">Orijinal iOS uygulaması</string>
+
+    <!-- Bildirimler -->
+    <string name="channel_sun">Gün doğumu, öğle ve gün batımı</string>
+    <string name="channel_burn">Yanma uyarıları</string>
+    <string name="notif_sunrise_title">☀️ Güneş doğdu!</string>
+    <string name="notif_sunrise_body">Bugünün en yüksek UV indeksi: %1$d. D vitamini takibine başlayın!</string>
+    <string name="notif_noon_title">☀️ Güneş tepeye yaklaşıyor!</string>
+    <string name="notif_noon_body">30 dakika sonra UV en yüksek seviyede (UV %1$d). D vitamini için ideal zaman!</string>
+    <string name="notif_sunset_title">🌅 Güneş batıyor.</string>
+    <string name="notif_sunset_body">Sun Day\'de D vitamini durumunuza göz atın.</string>
+    <string name="notif_burn_title">🔥 Yanma sınırına yaklaşıyorsunuz!</string>
+    <string name="notif_burn_body" formatted="false">Yanma eşiğinizin %80\'ine ulaştınız. Gölgeye geçmeyi düşünün.</string>
+
+    <!-- Gizlilik -->
+    <string name="privacy_title">Gizlilik</string>
+    <string name="privacy_body">Sun Day, Health Connect\'e yalnızca kaydetmeyi seçtiğiniz D vitamini miktarlarını beslenme kaydı olarak yazar. Hiçbir sağlık verisini okumaz.\n\nKonumunuz yalnızca UV tahmini için, yaklaşık 10 m\'ye yuvarlanarak Open-Meteo\'ya (api.open-meteo.com) gönderilir. Bunun dışında cihazınızdan hiçbir şey çıkmaz: hesap, reklam, analiz ya da izleyici yoktur.</string>
+</resources>

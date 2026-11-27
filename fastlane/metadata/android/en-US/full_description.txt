@@ -1,0 +1,12 @@
+Sun Day shows the UV index for your location and estimates how much vitamin D your skin makes in the sun.
+
+<ul>
+<li>Current UV index, burn limit, sunrise and sunset</li>
+<li>Vitamin D rate and daily total, based on UV, time of day, clothing, sunscreen, skin type and age</li>
+<li>Burn warning at 80% of your burn threshold</li>
+<li>Log past exposure, offline mode, moon phase at night</li>
+<li>Home-screen widget</li>
+<li>Optional Health Connect export</li>
+</ul>
+
+Works without Google Play Services. No accounts, ads or trackers: the only network request is the UV forecast from Open-Meteo. Your history stays on your device.

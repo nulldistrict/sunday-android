@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Sun Day</string>
+    <string name="app_title" translatable="false">SUN DAY</string>
+    <string name="widget_description">UV index and today\'s vitamin D</string>
+
+    <!-- Main screen -->
+    <string name="uv_index">UV INDEX</string>
+    <string name="widget_uv" translatable="false">UV</string>
+    <string name="burn_limit">BURN LIMIT</string>
+    <string name="max_uv">MAX UVI</string>
+    <string name="max_tomorrow">MAX TMRW</string>
+    <string name="sunrise">SUNRISE</string>
+    <string name="sunset">SUNSET</string>
+    <string name="tomorrow">TOMORROW</string>
+    <string name="clouds_percent">%1$d%% clouds</string>
+    <string name="altitude_m" translatable="false">%1$d m</string>
+    <string name="winter_title">Vitamin D winter</string>
+    <string name="winter_body">Limited UV-B at %1$d°. Consider supplements.</string>
+    <string name="location_required">LOCATION ACCESS REQUIRED</string>
+    <string name="enable_location">Enable location</string>
+    <string name="potential">POTENTIAL</string>
+    <string name="rate">RATE</string>
+    <string name="session">SESSION</string>
+    <string name="today">TODAY</string>
+    <string name="iu" translatable="false">IU</string>
+    <string name="iu_per_min">IU/min</string>
+    <string name="iu_total">IU total</string>
+    <string name="amount_iu" translatable="false">%1$s IU</string>
+    <string name="not_tracking">Not tracking</string>
+    <string name="begin">Begin</string>
+    <string name="end">End</string>
+    <string name="no_uv">No UV available</string>
+    <string name="night">Night</string>
+    <string name="log_past_exposure">Log past exposure</string>
+    <string name="label_clothing">CLOTHING</string>
+    <string name="label_sunscreen">SUNSCREEN</string>
+    <string name="label_skin_type">SKIN TYPE</string>
+    <string name="label_age">AGE</string>
+    <string name="label_clothing_title">Clothing</string>
+    <string name="label_sunscreen_title">Sunscreen</string>
+    <string name="label_skin_type_title">Skin type</string>
+    <string name="age_not_set">Not set</string>
+    <string name="offline_cached">Offline • Using cached data from %1$s</string>
+    <string name="offline_no_cache">Offline • No cached data</string>
+    <string name="no_data_title">No data available</string>
+    <string name="no_data_location">Location access is required to get UV data</string>
+    <string name="no_data_internet">Connect to the internet to fetch UV data</string>
+    <string name="open_settings">Open settings</string>
+    <string name="retry">Retry</string>
+
+    <!-- Formatting -->
+    <string name="fmt_minutes">%1$d min</string>
+    <string name="fmt_hours">%1$d hr</string>
+    <string name="fmt_hours_minutes">%1$d hr %2$d min</string>
+    <string name="fmt_hours_short">%1$dh</string>
+    <string name="fmt_hours_minutes_short">%1$dh %2$dm</string>
+    <string name="fmt_less_than_minute">&lt; 1 min</string>
+    <string name="fmt_just_now">just now</string>
+    <string name="fmt_minutes_ago">%1$dm ago</string>
+    <string name="fmt_hours_ago">%1$dh ago</string>
+    <string name="fmt_days_ago">%1$dd ago</string>
+
+    <!-- Clothing -->
+    <string name="clothing_none">Nude!</string>
+    <string name="clothing_none_short">Nude!</string>
+    <string name="clothing_minimal">Minimal (swimwear)</string>
+    <string name="clothing_minimal_short">Minimal</string>
+    <string name="clothing_light">Light (shorts, tee)</string>
+    <string name="clothing_light_short">Light</string>
+    <string name="clothing_moderate">Moderate (pants, tee)</string>
+    <string name="clothing_moderate_short">Moderate</string>
+    <string name="clothing_heavy">Heavy (pants, sleeves)</string>
+    <string name="clothing_heavy_short">Heavy</string>
+
+    <!-- Sunscreen -->
+    <string name="sunscreen_none">None</string>
+    <string name="sunscreen_none_detail" formatted="false">100% of UV passes through</string>
+    <string name="sunscreen_spf15" translatable="false">SPF 15</string>
+    <string name="sunscreen_spf15_detail" formatted="false">Blocks ~93% of UV rays</string>
+    <string name="sunscreen_spf30" translatable="false">SPF 30</string>
+    <string name="sunscreen_spf30_detail" formatted="false">Blocks ~97% of UV rays</string>
+    <string name="sunscreen_spf50" translatable="false">SPF 50</string>
+    <string name="sunscreen_spf50_detail" formatted="false">Blocks ~98% of UV rays</string>
+    <string name="sunscreen_spf100" translatable="false">SPF 100+</string>
+    <string name="sunscreen_spf100_detail" formatted="false">Blocks ~99% of UV rays</string>
+
+    <!-- Skin types -->
+    <string name="skin_type_n">Type %1$d</string>
+    <string name="skin_1">Very fair</string>
+    <string name="skin_1_detail">Always burns, never tans</string>
+    <string name="skin_2">Fair</string>
+    <string name="skin_2_detail">Usually burns, tans minimally</string>
+    <string name="skin_3">Light</string>
+    <string name="skin_3_detail">Sometimes burns, tans uniformly</string>
+    <string name="skin_4">Medium</string>
+    <string name="skin_4_detail">Burns minimally, tans well</string>
+    <string name="skin_5">Dark</string>
+    <string name="skin_5_detail">Rarely burns, tans profusely</string>
+    <string name="skin_6">Very dark</string>
+    <string name="skin_6_detail">Never burns, deeply pigmented</string>
+
+    <!-- Sheets -->
+    <string name="done">Done</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="title_clothing">Clothing level</string>
+    <string name="title_sunscreen">Sunscreen</string>
+    <string name="title_skin_type">Fitzpatrick skin type</string>
+    <string name="title_age">Age</string>
+    <string name="age_explanation" formatted="false">Vitamin D synthesis in the skin drops with age (about 1% per year after 20). Leave unset to skip this factor.</string>
+    <string name="title_how_it_works">How it works</string>
+    <string name="title_session_complete">Session complete</string>
+    <string name="title_log_past">Log past exposure</string>
+    <string name="vitamin_d_synthesized">VITAMIN D SYNTHESIZED</string>
+    <string name="session_duration">SESSION DURATION</string>
+    <string name="start_time">START TIME</string>
+    <string name="end_time">END TIME</string>
+    <string name="continue_tracking">Continue tracking</string>
+    <string name="end_without_saving">End and don\'t save</string>
+    <string name="uv_during_exposure">UV DURING EXPOSURE</string>
+    <string name="uv_value" translatable="false">UV %1$s</string>
+    <string name="uv_estimated_note">No forecast data for this period; UV estimated from the sun\'s height.</string>
+    <string name="vitamin_d_estimate">VITAMIN D ESTIMATE</string>
+    <string name="error_no_location">Location not available</string>
+    <string name="error_no_uv">Could not get UV data for this period</string>
+
+    <!-- Info -->
+    <string name="info_about">About</string>
+    <string name="info_about_1">Sun Day uses a multi-factor model to estimate vitamin D synthesis from UV exposure.</string>
+    <string name="info_about_2">The calculation considers UV intensity, time of day, clothing, sunscreen, skin type, age and your exposure over the last 7 days.</string>
+    <string name="info_about_3" formatted="false">Base rate: 21,000 IU/hr (minimal clothing, ~80% skin exposed). These are estimates, not medical advice.</string>
+    <string name="info_methodology">Read the detailed methodology</string>
+    <string name="info_current_factors">Current factors</string>
+    <string name="factor_uv">UV factor</string>
+    <string name="factor_uv_detail">Non-linear response curve</string>
+    <string name="factor_quality">UV quality</string>
+    <string name="factor_quality_detail">Time of day effectiveness</string>
+    <string name="factor_age">Age factor</string>
+    <string name="factor_age_detail">Age %1$d</string>
+    <string name="factor_adaptation">Adaptation</string>
+    <string name="factor_adaptation_detail">Based on the last 7 days</string>
+    <string name="info_health_connect" translatable="false">Health Connect</string>
+    <string name="hc_toggle">Also save to Health Connect</string>
+    <string name="hc_explanation">Off by default. Sun Day always keeps its own history on this device.</string>
+    <string name="hc_unavailable">Health Connect is not available on this device. Sun Day works fully without it.</string>
+    <string name="info_data_sources">Data sources</string>
+    <string name="source_location">Location from the device (no Google Play services needed)</string>
+    <string name="source_uv">UV index and sun times from Open-Meteo (CC BY 4.0)</string>
+    <string name="source_open_meteo_link">Weather data by Open-Meteo.com</string>
+    <string name="source_moon">Moon phase calculated on the device</string>
+    <string name="source_storage">Your history and settings never leave the device</string>
+    <string name="info_license">Free software</string>
+    <string name="license_body">Sun Day for Android is free software, released under the GNU General Public License, version 3 or later. It is a port of the public-domain iOS app Sun Day.</string>
+    <string name="license_link" translatable="false">GNU GPL v3</string>
+    <string name="original_link">Original iOS app</string>
+
+    <!-- Notifications -->
+    <string name="channel_sun">Sunrise, solar noon and sunset</string>
+    <string name="channel_burn">Burn warnings</string>
+    <string name="notif_sunrise_title">☀️ The sun is up!</string>
+    <string name="notif_sunrise_body">Today\'s max UV index: %1$d. Start tracking your vitamin D!</string>
+    <string name="notif_noon_title">☀️ Solar noon approaching!</string>
+    <string name="notif_noon_body">Peak UV in 30 minutes (UV %1$d). Perfect time for vitamin D!</string>
+    <string name="notif_sunset_title">🌅 The sun is setting.</string>
+    <string name="notif_sunset_body">Check your vitamin D progress in Sun Day.</string>
+    <string name="notif_burn_title">🔥 Approaching burn limit!</string>
+    <string name="notif_burn_body" formatted="false">You\'ve reached 80% of your burn threshold. Consider seeking shade.</string>
+
+    <!-- Privacy (Health Connect rationale) -->
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_body">Sun Day only writes the vitamin D amounts you choose to save, as nutrition records, to Health Connect. It never reads health data.\n\nYour location is sent only to Open-Meteo (api.open-meteo.com), rounded to about 10 m, to get the UV forecast. Nothing else leaves your device: there are no accounts, ads, analytics or trackers.</string>
+</resources>
