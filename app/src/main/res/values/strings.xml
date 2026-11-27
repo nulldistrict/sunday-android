@@ -154,6 +154,7 @@
     <string name="info_license">Free software</string>
     <string name="license_body">Sun Day for Android is free software, released under the GNU General Public License, version 3 or later. It is a port of the public-domain iOS app Sun Day.</string>
     <string name="license_link" translatable="false">GNU GPL v3</string>
+    <string name="source_code_link">Source code</string>
     <string name="original_link">Original iOS app</string>
 
     <!-- Notifications -->

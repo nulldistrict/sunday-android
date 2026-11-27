@@ -55,6 +55,8 @@ UV data: [Weather data by Open-Meteo.com](https://open-meteo.com/), licensed
 Requirements: JDK 17 or newer and the Android SDK (compile SDK 37).
 
 ```bash
+git clone https://github.com/nulldistrict/sunday-android.git
+cd sunday-android
 ./gradlew assembleDebug
 ```
 

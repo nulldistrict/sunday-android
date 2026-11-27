@@ -141,6 +141,7 @@
     <string name="source_storage">Geçmişiniz ve ayarlarınız cihazdan hiç çıkmaz</string>
     <string name="info_license">Özgür yazılım</string>
     <string name="license_body">Sun Day for Android özgür yazılımdır ve GNU Genel Kamu Lisansı sürüm 3 veya sonrası ile yayımlanır. Kamu malı iOS uygulaması Sun Day\'in bir portudur.</string>
+    <string name="source_code_link">Kaynak kodu</string>
     <string name="original_link">Orijinal iOS uygulaması</string>
 
     <!-- Bildirimler -->

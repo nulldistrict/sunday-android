@@ -290,6 +290,7 @@ private fun InfoSheet(state: SunDayState, controller: SunDayController, onDismis
             }
             Section(stringResource(R.string.info_license)) {
                 InfoText(stringResource(R.string.license_body))
+                Link(stringResource(R.string.source_code_link)) { open(SOURCE_URL) }
                 Link(stringResource(R.string.license_link)) { open("https://www.gnu.org/licenses/gpl-3.0.html") }
                 Link(stringResource(R.string.original_link)) { open(ORIGINAL_URL) }
             }
@@ -298,6 +299,7 @@ private fun InfoSheet(state: SunDayState, controller: SunDayController, onDismis
     }
 }
 
+private const val SOURCE_URL = "https://github.com/nulldistrict/sunday-android"
 private const val ORIGINAL_URL = "https://github.com/jackjackbits/sunday"
 private const val METHODOLOGY_URL = "https://github.com/jackjackbits/sunday/blob/main/METHODOLOGY.md"
 
