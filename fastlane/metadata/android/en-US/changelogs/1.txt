@@ -1,0 +1,9 @@
+First release of the Android port of Sun Day.
+
+• UV index, burn limit, sunrise and sunset for your location
+• Vitamin D rate and daily total based on UV, time of day, clothing, sunscreen, skin type and age
+• Burn warning at 80% of your burn threshold, sunrise/solar noon/sunset notifications
+• Log past exposure, offline mode, moon phase at night
+• Home-screen widget
+• Optional Health Connect export
+• Works without Google Play Services; English and Turkish

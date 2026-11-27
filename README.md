@@ -66,6 +66,12 @@ The APK is written to `app/build/outputs/apk/debug/`. Run the unit tests with:
 ./gradlew testDebugUnitTest
 ```
 
+### Release builds
+
+`./gradlew assembleRelease` produces an unsigned, minified APK. To sign it, copy
+`keystore.properties.example` to `keystore.properties` (ignored by git) and fill in your
+keystore details.
+
 ## Project layout
 
 ```
