@@ -3,7 +3,7 @@ Sun Day'in Android portunun ilk sürümü.
 • Konumunuz için UV indeksi, yanma sınırı, gün doğumu ve batımı
 • UV, günün saati, kıyafet, güneş kremi, cilt tipi ve yaşa göre D vitamini hızı ve günlük toplam
 • Yanma eşiğinin %80'inde uyarı; gün doğumu, öğle ve gün batımı bildirimleri
-• Geçmiş maruziyet ekleme, çevrimdışı mod, gece ay evresi
+• Geçmiş güneşlenme ekleme, çevrimdışı mod, gece ay evresi
 • Ana ekran widget'ı
 • İsteğe bağlı Health Connect aktarımı
 • Google Play Hizmetleri olmadan çalışır; İngilizce ve Türkçe

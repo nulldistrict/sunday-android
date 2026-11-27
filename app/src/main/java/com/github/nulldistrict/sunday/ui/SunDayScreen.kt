@@ -10,6 +10,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -84,6 +85,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.app.ActivityCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.github.nulldistrict.sunday.LocationStatus
 import com.github.nulldistrict.sunday.R
@@ -103,11 +105,14 @@ fun SunDayScreen(controller: SunDayController) {
     val state by controller.state.collectAsStateWithLifecycle()
     val completionRequested by controller.completionRequested.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val activity = LocalActivity.current
     var sheet by rememberSaveable { mutableStateOf<SheetKind?>(null) }
 
     val notificationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     val locationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        controller.onLocationPermissionResult()
+        val canAskAgain = activity != null &&
+            ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.ACCESS_COARSE_LOCATION)
+        controller.onLocationPermissionResult(canAskAgain)
         if (Build.VERSION.SDK_INT >= 33) notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
     val askLocation = {
@@ -119,8 +124,20 @@ fun SunDayScreen(controller: SunDayController) {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         )
     }
-    LaunchedEffect(Unit) {
+    // Asks on first launch, and again whenever a one-time grant has expired.
+    LaunchedEffect(state.locationStatus) {
         if (state.locationStatus == LocationStatus.UNKNOWN) askLocation()
+    }
+    val openLocationSettings = {
+        runCatching {
+            context.startActivity(
+                Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        }
+        Unit
+    }
+    val enableLocation = {
+        if (state.locationStatus == LocationStatus.BLOCKED) openAppSettings() else askLocation()
     }
     LaunchedEffect(completionRequested) {
         if (completionRequested) {
@@ -142,7 +159,7 @@ fun SunDayScreen(controller: SunDayController) {
         if (state.hasNoData) {
             NoDataView(
                 state = state,
-                onOpenSettings = openAppSettings,
+                onEnableLocation = enableLocation,
                 onRetry = controller::retry,
             )
         } else {
@@ -165,12 +182,12 @@ fun SunDayScreen(controller: SunDayController) {
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 2.sp,
                 )
-                UvCard(
-                    state = state,
-                    onEnableLocation = {
-                        if (state.locationStatus == LocationStatus.UNKNOWN) askLocation() else openAppSettings()
-                    },
-                )
+                if (state.locationStatus == LocationStatus.DENIED || state.locationStatus == LocationStatus.BLOCKED) {
+                    LocationWarning(state, enableLocation)
+                } else if (state.locationStatus == LocationStatus.GRANTED && !state.locationEnabled) {
+                    LocationWarning(state, openLocationSettings)
+                }
+                UvCard(state = state, onEnableLocation = enableLocation)
                 VitaminDCard(state)
                 ExposureButtons(
                     state = state,
@@ -248,7 +265,7 @@ fun SunDayScreen(controller: SunDayController) {
 }
 
 @Composable
-private fun NoDataView(state: SunDayState, onOpenSettings: () -> Unit, onRetry: () -> Unit) {
+private fun NoDataView(state: SunDayState, onEnableLocation: () -> Unit, onRetry: () -> Unit) {
     Column(
         Modifier.fillMaxSize().safeDrawingPadding().padding(32.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically),
@@ -256,12 +273,17 @@ private fun NoDataView(state: SunDayState, onOpenSettings: () -> Unit, onRetry: 
     ) {
         Icon(Icons.Filled.WifiOff, null, tint = White.copy(alpha = 0.6f), modifier = Modifier.size(60.dp))
         Text(stringResource(R.string.no_data_title), color = White, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
-        if (state.locationStatus == LocationStatus.DENIED) {
+        if (state.locationStatus == LocationStatus.DENIED || state.locationStatus == LocationStatus.BLOCKED) {
             Text(
                 stringResource(R.string.no_data_location),
                 color = White.copy(alpha = 0.8f), fontSize = 16.sp, textAlign = TextAlign.Center,
             )
-            PillButton(stringResource(R.string.open_settings), onOpenSettings)
+            PillButton(
+                stringResource(
+                    if (state.locationStatus == LocationStatus.BLOCKED) R.string.open_settings else R.string.allow_location,
+                ),
+                onEnableLocation,
+            )
         } else {
             Text(
                 stringResource(R.string.no_data_internet),
@@ -270,6 +292,48 @@ private fun NoDataView(state: SunDayState, onOpenSettings: () -> Unit, onRetry: 
             if (state.location != null) {
                 if (state.isLoading) CircularProgressIndicator(color = White) else PillButton(stringResource(R.string.retry), onRetry)
             }
+        }
+    }
+}
+
+/** Shown while location is refused, so the user knows why UV may be missing or stale. */
+@Composable
+private fun LocationWarning(state: SunDayState, onAction: () -> Unit) {
+    // Permission is granted but the device-wide switch is off.
+    val switchedOff = state.locationStatus == LocationStatus.GRANTED
+    val title = if (switchedOff) R.string.location_off_title else R.string.location_denied_title
+    val body = when {
+        state.location != null -> R.string.location_denied_cached
+        switchedOff -> R.string.location_off_body
+        else -> R.string.location_denied_body
+    }
+    val action = when {
+        switchedOff -> R.string.turn_on
+        state.locationStatus == LocationStatus.BLOCKED -> R.string.open_settings
+        else -> R.string.allow_location
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color(0xFFB3261E).copy(alpha = 0.55f))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Icon(Icons.Filled.LocationOff, null, tint = White, modifier = Modifier.size(22.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(title), color = White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(
+                stringResource(body),
+                color = White.copy(alpha = 0.85f), fontSize = 12.sp,
+            )
+        }
+        TextButton(onClick = onAction) {
+            Text(
+                stringResource(action),
+                color = White, fontWeight = FontWeight.Bold,
+            )
         }
     }
 }
@@ -335,7 +399,14 @@ private fun UvCard(state: SunDayState, onEnableLocation: () -> Unit) {
                     formatOneDecimal(state.currentUv),
                     color = White, fontSize = 72.sp, fontWeight = FontWeight.Bold,
                 )
-                if (state.isLoading && state.today == null) CircularProgressIndicator(color = White)
+                if ((state.isLoading || state.isLocating) && state.today == null) CircularProgressIndicator(color = White)
+            }
+            if (state.isLocating && state.location == null) {
+                Text(
+                    stringResource(R.string.locating_hint),
+                    color = White.copy(alpha = 0.8f), fontSize = 12.sp, textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 12.dp),
+                )
             }
         }
 

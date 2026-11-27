@@ -1,0 +1,6 @@
+• Google'sız telefonlarda çalışır: konum, mevcut tüm sağlayıcılardan (GPS, ağ, platform fused) aynı anda alınır; yalnızca GPS yeterlidir
+• Cihazın konum ayarı kapalıyken uyarı ve açma butonu
+• "Yalnızca bu sefer" ve "Uygulamayı kullanırken" konum izinleri desteklenir; tek seferlik izin bitince uygulama yeniden sorar
+• Konum izni reddedilince İzin ver / Ayarları aç butonlu uyarı
+• İlk GPS konumu beklenirken "Konum aranıyor…" bilgisi
+• Daha düzgün Türkçe ifadeler

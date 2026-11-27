@@ -65,6 +65,20 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("location_asked", false)
         set(v) = sp.edit { putBoolean("location_asked", v) }
 
+    /**
+     * Whether location was granted the last time we looked. A one-time ("Only this time")
+     * grant expires after the app leaves the screen; this lets us ask again instead of
+     * treating the expiry as a refusal.
+     */
+    var locationWasGranted: Boolean
+        get() = sp.getBoolean("location_was_granted", false)
+        set(v) = sp.edit { putBoolean("location_was_granted", v) }
+
+    /** The user refused with "don't ask again" (or twice); only app settings can grant it now. */
+    var locationBlocked: Boolean
+        get() = sp.getBoolean("location_blocked", false)
+        set(v) = sp.edit { putBoolean("location_blocked", v) }
+
     var healthConnectEnabled: Boolean
         get() = sp.getBoolean("health_connect", false)
         set(v) = sp.edit { putBoolean("health_connect", v) }

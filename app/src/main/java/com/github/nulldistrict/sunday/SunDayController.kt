@@ -5,8 +5,13 @@
  */
 package com.github.nulldistrict.sunday
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.location.Location
+import android.location.LocationManager
+import androidx.core.content.ContextCompat
 import androidx.glance.appwidget.updateAll
 import com.github.nulldistrict.sunday.core.Astronomy
 import com.github.nulldistrict.sunday.core.ClothingLevel
@@ -50,11 +55,20 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
-enum class LocationStatus { UNKNOWN, GRANTED, DENIED }
+/**
+ * UNKNOWN: we may show the system dialog (never asked, or a one-time grant expired).
+ * DENIED: refused, but the dialog can still be shown again.
+ * BLOCKED: refused permanently; only the app's system settings can grant it.
+ */
+enum class LocationStatus { UNKNOWN, GRANTED, DENIED, BLOCKED }
 
 data class SunDayState(
     val locationStatus: LocationStatus = LocationStatus.UNKNOWN,
     val location: SavedLocation? = null,
+    /** The device-wide location switch; off means no provider works even with permission. */
+    val locationEnabled: Boolean = true,
+    /** Waiting for the first fix (a cold GPS start can take minutes). */
+    val isLocating: Boolean = false,
     val currentUv: Double = 0.0,
     val today: DaySummary? = null,
     val tomorrow: DaySummary? = null,
@@ -141,6 +155,7 @@ class SunDayController(private val app: Context) {
                 age = prefs.age,
                 location = prefs.lastLocation,
                 locationStatus = currentLocationStatus(),
+                locationEnabled = locationSource.isLocationEnabled(),
                 healthConnectAvailable = healthConnect.isAvailable(),
                 healthConnectEnabled = prefs.healthConnectEnabled,
             )
@@ -166,9 +181,11 @@ class SunDayController(private val app: Context) {
         _state.update {
             it.copy(
                 locationStatus = currentLocationStatus(),
+                locationEnabled = locationSource.isLocationEnabled(),
                 healthConnectAvailable = healthConnect.isAvailable(),
             )
         }
+        registerLocationSwitchReceiver()
         startLocating()
         startTicker()
         scope.launch {
@@ -178,8 +195,10 @@ class SunDayController(private val app: Context) {
     }
 
     fun onBackground() {
+        unregisterLocationSwitchReceiver()
         locationSource.stopUpdates()
         locateJob?.cancel()
+        _state.update { it.copy(isLocating = false) }
         tickerJob?.cancel()
         tickerJob = null
         if (_state.value.isTracking) {
@@ -218,25 +237,79 @@ class SunDayController(private val app: Context) {
 
     // region Location and UV
 
-    private fun currentLocationStatus(): LocationStatus = when {
-        locationSource.hasPermission() -> LocationStatus.GRANTED
-        prefs.locationAsked -> LocationStatus.DENIED
-        else -> LocationStatus.UNKNOWN
+    /**
+     * Location is only used while the app is on screen, so "While using the app" and
+     * "Only this time" are both enough; background location is never requested.
+     */
+    private fun currentLocationStatus(): LocationStatus {
+        if (locationSource.hasPermission()) {
+            prefs.locationWasGranted = true
+            prefs.locationBlocked = false
+            return LocationStatus.GRANTED
+        }
+        return when {
+            // A one-time grant ran out (or "Ask every time" is set): just ask again.
+            prefs.locationWasGranted || !prefs.locationAsked -> LocationStatus.UNKNOWN
+            prefs.locationBlocked -> LocationStatus.BLOCKED
+            else -> LocationStatus.DENIED
+        }
     }
 
-    fun onLocationPermissionResult() {
+    /** [canAskAgain] is the activity's shouldShowRequestPermissionRationale after the dialog. */
+    fun onLocationPermissionResult(canAskAgain: Boolean) {
         prefs.locationAsked = true
+        if (!locationSource.hasPermission()) {
+            prefs.locationWasGranted = false
+            prefs.locationBlocked = !canAskAgain
+        }
         _state.update { it.copy(locationStatus = currentLocationStatus()) }
         startLocating()
     }
 
     private fun startLocating() {
-        if (!locationSource.hasPermission()) return
         locateJob?.cancel()
-        locateJob = scope.launch {
-            locationSource.current()?.let { onNewLocation(it) }
-            locationSource.startUpdates { scope.launch { onNewLocation(it) } }
+        if (!locationSource.hasPermission() || !locationSource.isLocationEnabled()) {
+            locationSource.stopUpdates()
+            _state.update { it.copy(isLocating = false) }
+            return
         }
+        locateJob = scope.launch {
+            // Show something right away, then refine.
+            if (_state.value.location == null) locationSource.lastKnown()?.let { onNewLocation(it) }
+            locationSource.startUpdates { scope.launch { onNewLocation(it) } }
+            _state.update { it.copy(isLocating = it.location == null) }
+            try {
+                locationSource.current()?.let { onNewLocation(it) }
+            } finally {
+                _state.update { it.copy(isLocating = false) }
+            }
+        }
+    }
+
+    private var locationSwitchReceiver: BroadcastReceiver? = null
+
+    /** Follows the quick-settings location switch while the app is visible. */
+    private fun registerLocationSwitchReceiver() {
+        if (locationSwitchReceiver != null) return
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                val enabled = locationSource.isLocationEnabled()
+                if (enabled == _state.value.locationEnabled) return
+                _state.update { it.copy(locationEnabled = enabled) }
+                startLocating()
+            }
+        }
+        val filter = IntentFilter().apply {
+            addAction(LocationManager.MODE_CHANGED_ACTION)
+            addAction(LocationManager.PROVIDERS_CHANGED_ACTION)
+        }
+        ContextCompat.registerReceiver(app, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        locationSwitchReceiver = receiver
+    }
+
+    private fun unregisterLocationSwitchReceiver() {
+        locationSwitchReceiver?.let { runCatching { app.unregisterReceiver(it) } }
+        locationSwitchReceiver = null
     }
 
     private suspend fun onNewLocation(l: Location) {

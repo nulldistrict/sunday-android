@@ -13,23 +13,32 @@ import android.location.Geocoder
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.location.LocationRequest
 import android.os.Build
+import android.os.CancellationSignal
 import android.os.Looper
 import androidx.core.content.ContextCompat
+import androidx.core.location.LocationManagerCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.resume
 
 /**
  * Location through the platform [LocationManager] only, so the app works on devices
  * without Google Play Services (LineageOS, GrapheneOS, /e/OS, …).
+ *
+ * De-Googled phones often have no network (Wi-Fi/cell) location unless microG or another
+ * backend is installed, and the platform fused provider may then return nothing for a
+ * low-power request. So every usable provider is asked at the same time and the first
+ * fix wins; GPS alone is enough.
  */
 class LocationSource(private val context: Context) {
     private val lm = context.getSystemService(LocationManager::class.java)
-    private var listener: LocationListener? = null
+    private val listeners = mutableListOf<LocationListener>()
 
     fun hasPermission(): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
@@ -41,16 +50,27 @@ class LocationSource(private val context: Context) {
         ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
             PackageManager.PERMISSION_GRANTED
 
-    /** Best provider available: platform fused (API 31+, AOSP), then network, then GPS. */
+    /** The system-wide location switch (quick settings). Permission alone is not enough. */
+    fun isLocationEnabled(): Boolean = lm != null && LocationManagerCompat.isLocationEnabled(lm)
+
+    /**
+     * All enabled providers this app may use: the platform fused provider (API 31+, AOSP,
+     * not Google's), network (only present with a backend such as microG/UnifiedNlp) and
+     * GPS (needs precise location).
+     */
     private fun providers(): List<String> {
-        val all = lm?.getProviders(true) ?: return emptyList()
-        val order = buildList {
+        val enabled = runCatching { lm?.getProviders(true) }.getOrNull() ?: return emptyList()
+        val wanted = buildList {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) add(LocationManager.FUSED_PROVIDER)
             add(LocationManager.NETWORK_PROVIDER)
             if (hasFine()) add(LocationManager.GPS_PROVIDER)
         }
-        return order.filter { it in all }
+        return wanted.filter { it in enabled }
     }
+
+    /** No Wi-Fi/cell location backend: the fused provider has to use GPS to get anything. */
+    private fun needsHighAccuracy(): Boolean =
+        runCatching { lm?.getProviders(true)?.contains(LocationManager.NETWORK_PROVIDER) != true }.getOrDefault(true)
 
     @SuppressLint("MissingPermission")
     fun lastKnown(): Location? {
@@ -61,49 +81,99 @@ class LocationSource(private val context: Context) {
         return candidates.maxByOrNull { it.time }
     }
 
-    /** A fresh fix, waiting at most [timeoutMs]; falls back to the last known one. */
+    /**
+     * A fresh fix from whichever provider answers first, waiting at most [timeoutMs]
+     * (a cold GPS start outdoors can take a minute or more); falls back to the last
+     * known one.
+     */
     @SuppressLint("MissingPermission")
-    suspend fun current(timeoutMs: Long = 20_000): Location? {
+    suspend fun current(timeoutMs: Long = 120_000): Location? {
         if (!hasPermission() || lm == null) return null
-        val provider = providers().firstOrNull() ?: return lastKnown()
+        val ps = providers()
+        if (ps.isEmpty()) return lastKnown()
         val fix = withTimeoutOrNull(timeoutMs) {
             suspendCancellableCoroutine { cont ->
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    val signal = android.os.CancellationSignal()
-                    cont.invokeOnCancellation { signal.cancel() }
-                    lm.getCurrentLocation(provider, signal, ContextCompat.getMainExecutor(context)) {
-                        if (cont.isActive) cont.resume(it)
+                val done = AtomicBoolean(false)
+                val cleanups = mutableListOf<() -> Unit>()
+                fun cleanup() = synchronized(cleanups) { cleanups.forEach { runCatching { it() } }; cleanups.clear() }
+                val deliver: (Location?) -> Unit = { l ->
+                    if (l != null && done.compareAndSet(false, true)) {
+                        cleanup()
+                        if (cont.isActive) cont.resume(l)
                     }
-                } else {
-                    val l = object : LocationListener {
-                        override fun onLocationChanged(location: Location) {
-                            lm.removeUpdates(this)
-                            if (cont.isActive) cont.resume(location)
-                        }
-                    }
-                    cont.invokeOnCancellation { lm.removeUpdates(l) }
-                    @Suppress("DEPRECATION")
-                    lm.requestSingleUpdate(provider, l, Looper.getMainLooper())
+                }
+                cont.invokeOnCancellation { cleanup() }
+                for (p in ps) {
+                    val stop = runCatching { requestSingle(p, timeoutMs, deliver) }.getOrNull() ?: continue
+                    synchronized(cleanups) { cleanups += stop }
                 }
             }
         }
         return fix ?: lastKnown()
     }
 
-    /** Low-power updates while the app is visible (every 10 min or 500 m). */
+    /** Starts a one-shot request on [provider]; returns a function that cancels it. */
+    @SuppressLint("MissingPermission")
+    private fun requestSingle(provider: String, timeoutMs: Long, onFix: (Location?) -> Unit): () -> Unit {
+        val lm = lm!!
+        val executor = ContextCompat.getMainExecutor(context)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val signal = CancellationSignal()
+            val request = LocationRequest.Builder(0)
+                .setQuality(LocationRequest.QUALITY_HIGH_ACCURACY)
+                .setDurationMillis(timeoutMs)
+                .build()
+            lm.getCurrentLocation(provider, request, signal, executor) { onFix(it) }
+            return { signal.cancel() }
+        }
+        // Before API 31 getCurrentLocation gives up after 30 s, too short for a cold GPS
+        // start, so listen for the first update instead.
+        val l = object : LocationListener {
+            override fun onLocationChanged(location: Location) {
+                lm.removeUpdates(this)
+                onFix(location)
+            }
+
+            override fun onProviderDisabled(provider: String) = Unit
+            override fun onProviderEnabled(provider: String) = Unit
+        }
+        lm.requestLocationUpdates(provider, 0L, 0f, l, Looper.getMainLooper())
+        return { lm.removeUpdates(l) }
+    }
+
+    /** Low-power updates while the app is visible (every 10 min or 500 m), from every provider. */
     @SuppressLint("MissingPermission")
     fun startUpdates(onLocation: (Location) -> Unit) {
         stopUpdates()
         if (!hasPermission() || lm == null) return
-        val provider = providers().firstOrNull() ?: return
-        val l = LocationListener { onLocation(it) }
-        listener = l
-        runCatching { lm.requestLocationUpdates(provider, 10 * 60_000L, 500f, l, Looper.getMainLooper()) }
+        val highAccuracy = needsHighAccuracy()
+        for (p in providers()) {
+            val l = object : LocationListener {
+                override fun onLocationChanged(location: Location) = onLocation(location)
+                override fun onProviderDisabled(provider: String) = Unit
+                override fun onProviderEnabled(provider: String) = Unit
+            }
+            val ok = runCatching {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    val request = LocationRequest.Builder(10 * 60_000L)
+                        .setMinUpdateDistanceMeters(500f)
+                        .setQuality(
+                            if (highAccuracy) LocationRequest.QUALITY_HIGH_ACCURACY
+                            else LocationRequest.QUALITY_BALANCED_POWER_ACCURACY,
+                        )
+                        .build()
+                    lm.requestLocationUpdates(p, request, ContextCompat.getMainExecutor(context), l)
+                } else {
+                    lm.requestLocationUpdates(p, 10 * 60_000L, 500f, l, Looper.getMainLooper())
+                }
+            }.isSuccess
+            if (ok) listeners += l
+        }
     }
 
     fun stopUpdates() {
-        listener?.let { runCatching { lm?.removeUpdates(it) } }
-        listener = null
+        listeners.forEach { runCatching { lm?.removeUpdates(it) } }
+        listeners.clear()
     }
 
     /**

@@ -1,11 +1,54 @@
 # Sun Day for Android
 
+**English** · [Türkçe](README.tr.md)
+
 UV tracking and vitamin D estimates for Android. Free software, licensed under the
 GNU GPL v3 or later.
 
 This is a Kotlin + Jetpack Compose port of [Sun Day](https://github.com/jackjackbits/sunday),
 a public-domain iOS app. The vitamin D model is the original app's; see its
 [METHODOLOGY.md](https://github.com/jackjackbits/sunday/blob/main/METHODOLOGY.md).
+
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="260" alt="Main screen with the current UV index">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="260" alt="A running sun session">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="260" alt="Session summary">
+</p>
+
+## Installing
+
+Sun Day needs Android 8.0 or newer. It is not on Google Play.
+
+### From GitHub Releases
+
+1. Open the [Releases page](https://github.com/nulldistrict/sunday-android/releases/latest)
+   on your phone.
+2. Under **Assets**, download the `.apk` file.
+3. Open it. If Android asks, allow your browser or file manager to install unknown apps.
+
+You have to repeat this by hand for each new version.
+
+### With Obtainium (automatic updates)
+
+[Obtainium](https://github.com/ImranR98/Obtainium) installs apps straight from their
+GitHub releases and notifies you of updates.
+
+1. Install Obtainium from its [releases](https://github.com/ImranR98/Obtainium/releases)
+   or from F-Droid.
+2. Tap **Add app**, paste `https://github.com/nulldistrict/sunday-android` and tap **Add**.
+   On a phone with Obtainium installed you can also open
+   [this link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/nulldistrict/sunday-android).
+3. Tap **Install**. Obtainium checks for new releases in the background.
+
+### Permissions
+
+- **Location** gives the UV for where you are. "While using the app" or "Only this time"
+  is enough; Sun Day never asks for background location. Without it the app warns you and
+  shows the last known location, if any.
+- **Notifications** (optional) are for the burn warning and sunrise/noon/sunset.
+
+A build you made yourself, or a debug build, is signed with a different key. Uninstall it
+before installing a release (this deletes the app's data).
 
 ## Features
 

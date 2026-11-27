@@ -1,0 +1,6 @@
+• Works on de-Googled phones: location now comes from every available provider (GPS, network, platform fused) at once, so GPS alone is enough
+• Warning when the device's location switch is off, with a button to turn it on
+• "Only this time" and "While using the app" location permissions are supported; the app asks again when a one-time grant expires
+• Warning with an Allow / Open settings button when location permission is refused
+• "Finding your location…" hint while waiting for the first GPS fix
+• Better Turkish wording

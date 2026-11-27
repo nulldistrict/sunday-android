@@ -19,6 +19,14 @@
     <string name="winter_body">Limited UV-B at %1$d°. Consider supplements.</string>
     <string name="location_required">LOCATION ACCESS REQUIRED</string>
     <string name="enable_location">Enable location</string>
+    <string name="allow_location">Allow</string>
+    <string name="location_denied_title">Location access is off</string>
+    <string name="location_denied_body">Sun Day needs your location for UV data. \"While using the app\" or \"Only this time\" is enough.</string>
+    <string name="location_denied_cached">Showing UV for your last known location, which may be out of date.</string>
+    <string name="location_off_title">Location is off</string>
+    <string name="location_off_body">Your device\'s location setting is off. Turn it on to get UV data.</string>
+    <string name="turn_on">Turn on</string>
+    <string name="locating_hint">Finding your location… Without a Wi-Fi/cell location service, GPS can take a few minutes; outdoors is faster.</string>
     <string name="potential">POTENTIAL</string>
     <string name="rate">RATE</string>
     <string name="session">SESSION</string>

@@ -15,6 +15,14 @@
     <string name="winter_body">%1$d° enlemde UV-B sınırlı. Takviye almayı düşünün.</string>
     <string name="location_required">KONUM İZNİ GEREKLİ</string>
     <string name="enable_location">Konumu aç</string>
+    <string name="allow_location">İzin ver</string>
+    <string name="location_denied_title">Konum izni kapalı</string>
+    <string name="location_denied_body">UV verisi için konumun gerekli. \"Uygulamayı kullanırken\" ya da \"Yalnızca bu sefer\" yeterli.</string>
+    <string name="location_denied_cached">Son bilinen konumun UV değerleri gösteriliyor, güncel olmayabilir.</string>
+    <string name="location_off_title">Konum kapalı</string>
+    <string name="location_off_body">Cihazının konum ayarı kapalı. UV verisi için konumu aç.</string>
+    <string name="turn_on">Aç</string>
+    <string name="locating_hint">Konum aranıyor… Wi-Fi/baz konum hizmeti yoksa GPS birkaç dakika sürebilir; açık havada daha hızlıdır.</string>
     <string name="potential">POTANSİYEL</string>
     <string name="rate">HIZ</string>
     <string name="session">OTURUM</string>
@@ -26,7 +34,7 @@
     <string name="end">Bitir</string>
     <string name="no_uv">UV yok</string>
     <string name="night">Gece</string>
-    <string name="log_past_exposure">Geçmiş maruziyet ekle</string>
+    <string name="log_past_exposure">Geçmiş güneşlenme ekle</string>
     <string name="label_clothing">KIYAFET</string>
     <string name="label_sunscreen">GÜNEŞ KREMİ</string>
     <string name="label_skin_type">CİLT TİPİ</string>
@@ -102,14 +110,14 @@
     <string name="age_explanation" formatted="false">Ciltte D vitamini üretimi yaşla azalır (20 yaşından sonra yılda yaklaşık %1). Bu etkeni atlamak için boş bırakın.</string>
     <string name="title_how_it_works">Nasıl çalışır</string>
     <string name="title_session_complete">Oturum tamamlandı</string>
-    <string name="title_log_past">Geçmiş maruziyet ekle</string>
+    <string name="title_log_past">Geçmiş güneşlenme ekle</string>
     <string name="vitamin_d_synthesized">ÜRETİLEN D VİTAMİNİ</string>
     <string name="session_duration">OTURUM SÜRESİ</string>
     <string name="start_time">BAŞLANGIÇ</string>
     <string name="end_time">BİTİŞ</string>
     <string name="continue_tracking">Takibe devam et</string>
     <string name="end_without_saving">Kaydetmeden bitir</string>
-    <string name="uv_during_exposure">MARUZİYET SIRASINDA UV</string>
+    <string name="uv_during_exposure">GÜNEŞLENME SIRASINDA UV</string>
     <string name="uv_estimated_note">Bu süre için tahmin verisi yok; UV, güneşin yüksekliğinden tahmin edildi.</string>
     <string name="vitamin_d_estimate">D VİTAMİNİ TAHMİNİ</string>
     <string name="error_no_location">Konum alınamadı</string>
@@ -117,8 +125,8 @@
 
     <!-- Bilgi -->
     <string name="info_about">Hakkında</string>
-    <string name="info_about_1">Sun Day, UV maruziyetinden D vitamini üretimini çok etkenli bir modelle tahmin eder.</string>
-    <string name="info_about_2">Hesaplama UV şiddetini, günün saatini, kıyafeti, güneş kremini, cilt tipini, yaşı ve son 7 gündeki maruziyetinizi hesaba katar.</string>
+    <string name="info_about_1">Sun Day, UV ışınlarından D vitamini üretimini çok etkenli bir modelle tahmin eder.</string>
+    <string name="info_about_2">Hesaplama UV şiddetini, günün saatini, kıyafeti, güneş kremini, cilt tipini, yaşı ve son 7 gündeki güneşlenmenizi hesaba katar.</string>
     <string name="info_about_3" formatted="false">Temel hız: 21.000 IU/sa (minimal kıyafet, cildin ~%80\'i açık). Bunlar tahmindir, tıbbi tavsiye değildir.</string>
     <string name="info_methodology">Ayrıntılı yöntemi okuyun (İngilizce)</string>
     <string name="info_current_factors">Güncel etkenler</string>

@@ -4,7 +4,7 @@ Sun Day, bulunduğunuz yerin UV indeksini gösterir ve güneşte cildinizin ne k
 <li>Anlık UV indeksi, yanma sınırı, gün doğumu ve batımı</li>
 <li>UV, günün saati, kıyafet, güneş kremi, cilt tipi ve yaşa göre D vitamini hızı ve günlük toplam</li>
 <li>Yanma eşiğinin %80'inde uyarı</li>
-<li>Geçmiş maruziyet ekleme, çevrimdışı mod, gece ay evresi</li>
+<li>Geçmiş güneşlenme ekleme, çevrimdışı mod, gece ay evresi</li>
 <li>Ana ekran widget'ı</li>
 <li>İsteğe bağlı Health Connect aktarımı</li>
 </ul>
